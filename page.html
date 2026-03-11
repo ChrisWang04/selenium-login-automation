@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>Practice Page</title>
+</head>
+
+<body>
+
+<h1>Welcome to my web</h1>
+
+<input id="name" type="text">
+
+<button id="submit" onclick="showMessage()">Submit</button>
+
+<p id="message"></p>
+
+<script>
+function showMessage() {
+    const name = document.getElementById("name").value;
+    const message = document.getElementById("message");
+
+    if (name.trim() === ""){
+        message.innerText = "please enter your name";
+    }
+    else{
+        message.innerText= "Hello, " + name;
+    }
+    
+}
+</script>
+
+</body>
+</html>

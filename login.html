@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        :root {
+            --bg-top: #eef3ff;
+            --bg-bottom: #e6f8f0;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+            --focus: #2563eb;
+            --button: #1d4ed8;
+            --button-hover: #1e40af;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: linear-gradient(150deg, var(--bg-top), var(--bg-bottom));
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: min(100%, 380px);
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 16px 40px rgba(31, 41, 55, 0.14);
+            padding: 28px 24px;
+        }
+
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.5rem;
+        }
+
+        .subtitle {
+            margin: 0 0 22px 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .field {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--focus);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .password-row input {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        #toggle-password {
+            width: 64px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1d4ed8;
+            background-color: #e7efff;
+        }
+
+        #toggle-password:hover {
+            background-color: #dbe7ff;
+        }
+
+        #login {
+            width: 100%;
+            height: 44px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--button);
+        }
+
+        #login:hover {
+            background-color: var(--button-hover);
+        }
+
+        #message {
+            min-height: 22px;
+            margin: 14px 0 0 0;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to continue</p>
+
+        <label for="username" class="field">Username</label>
+        <input type="text" id="username" autocomplete="username" placeholder="Enter your username">
+
+        <label for="password" class="field">Password</label>
+        <div class="password-row">
+            <input type="password" id="password" autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" id="toggle-password" onclick="togglePassword()">Show</button>
+        </div>
+
+        <button id="login" type="button" onclick="login()">Login</button>
+        <p id="message"></p>
+    </main>
+
+    <script>
+        function validPassword(password) {
+            if (password.length < 8) {
+                return false;
+            }
+            if (!/[0-9]/.test(password)) {
+                return false;
+            }
+            if (!/[!@#$%^&*]/.test(password)) {
+                return false;
+            }
+            return true;
+        }
+
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            if (username.trim() === "" || password.trim() === "") {
+                message.innerText = "Please enter username and password";
+                return;
+            }
+
+            if (username !== "Chris") {
+                message.innerText = "Invalid username";
+                return;
+            }
+
+            if (!validPassword(password)) {
+                message.innerText = "Password must be 8 characters with numbers and symbol";
+                return;
+            }
+
+            if (password !== "Chris0429*") {
+                message.innerText = "Incorrect password";
+                return;
+            }
+
+            message.innerText = "Login successful";
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const toggleBtn = document.getElementById("toggle-password");
+
+            if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleBtn.innerText = "Hide";
+            } else {
+            passwordInput.type = "password";
+            toggleBtn.innerText = "Show";
+            }
+        }
+    </script>
+</body>
+</html>
